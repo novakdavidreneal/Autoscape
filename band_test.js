@@ -1,0 +1,10 @@
+let chromium=require('@sparticuz/chromium');chromium=chromium.default||chromium;const pp=require('puppeteer-core'),fs=require('fs');
+(async()=>{const b=await pp.launch({args:[...chromium.args,'--no-sandbox','--allow-file-access-from-files'],executablePath:await chromium.executablePath(),headless:'shell'});
+const p=await b.newPage();await p.setViewport({width:1280,height:850});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///mnt/user-data/outputs/menekulesi-utvonal.html');await new Promise(r=>setTimeout(r,800));const sl=ms=>new Promise(r=>setTimeout(r,ms));
+await p.evaluate(()=>sample(1));await sl(2400);
+const r=await p.evaluate(async()=>{document.getElementById('autoBtn').click();await new Promise(r=>setTimeout(r,3500));const s=document.getElementById('o_sty');s.value='band';s.dispatchEvent(new Event('change',{bubbles:true}));$('#o_lg').value='en';
+ const c=renderSheet('hi');return{n:st.length,routes:routes.filter(Boolean).length,size:[c.width,c.height],png:c.toDataURL('image/png').slice(22)}});
+fs.writeFileSync('/home/claude/shots/band_sheet.png',Buffer.from(r.png,'base64'));console.log(r.n,'points',r.routes,'routes',r.size);
+console.log('labels',await p.evaluate(()=>{const S=sheetRules('x','hu');return[TRL.en['Legrövidebb menekülési útvonal'],TRL.en['Egyéb menekülési útvonal'],TRL.de['Egyéb menekülési útvonal']].join(' | ')}));
+console.log('errors',JSON.stringify(errs));await b.close()})();

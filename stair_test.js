@@ -1,0 +1,11 @@
+let chromium=require('@sparticuz/chromium');chromium=chromium.default||chromium;const pp=require('puppeteer-core');
+(async()=>{const b=await pp.launch({args:[...chromium.args,'--no-sandbox','--allow-file-access-from-files'],executablePath:await chromium.executablePath(),headless:'shell'});
+const p=await b.newPage();await p.setViewport({width:1280,height:850});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///mnt/user-data/outputs/menekulesi-utvonal.html');await new Promise(r=>setTimeout(r,800));const sl=ms=>new Promise(r=>setTimeout(r,ms));
+await p.evaluate(()=>sample(0));await sl(2300);
+await p.evaluate(()=>{ex[0].stair=1;ex[0].id='A';$('#elev').value='0';solve()});await sl(600);
+await p.evaluate(()=>lvAdd());await sl(800);await p.evaluate(()=>sample(1));await sl(2400);
+await p.evaluate(()=>{ex[2].stair=1;ex[2].id='A';$('#elev').value='3.2';solve()});await sl(800);
+await p.evaluate(()=>document.getElementById('lvCalc').click());await sl(6000);
+console.log(JSON.stringify(await p.evaluate(()=>({cur:curLv,levels:levels.length,res:document.getElementById('lvRes').textContent,tot:(levels[1].tot||[]).map(t=>t&&[+t.len.toFixed(1),t.stair,t.total==null?null:+t.total.toFixed(1),t.run?+t.run.toFixed(1):0,t.cont?+t.cont.toFixed(1):0]),t0:!!levels[0].tot,listHas:/lépcsőn át/.test(document.getElementById('res').innerText),stairUI:document.querySelectorAll('.stid').length}))));
+console.log('errors',JSON.stringify(errs));await b.close()})();

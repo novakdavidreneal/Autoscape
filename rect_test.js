@@ -1,0 +1,12 @@
+let chromium=require('@sparticuz/chromium');chromium=chromium.default||chromium;const pp=require('puppeteer-core');
+(async()=>{const b=await pp.launch({args:[...chromium.args,'--no-sandbox','--allow-file-access-from-files'],executablePath:await chromium.executablePath(),headless:'shell'});
+const p=await b.newPage();await p.setViewport({width:1280,height:850});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///mnt/user-data/outputs/menekulesi-utvonal.html');await new Promise(r=>setTimeout(r,800));const sl=ms=>new Promise(r=>setTimeout(r,ms));
+await p.evaluate(()=>sample(2));await sl(2500);
+const drag=async(x0,y0,x1,y1)=>{const pt=await p.evaluate((a,b,c,d)=>{const r=cv.getBoundingClientRect();return[a*v.k+v.x+r.left,b*v.k+v.y+r.top,c*v.k+v.x+r.left,d*v.k+v.y+r.top]},x0,y0,x1,y1);await p.mouse.move(pt[0],pt[1]);await p.mouse.down();await p.mouse.move((pt[0]+pt[2])/2,(pt[1]+pt[3])/2,{steps:3});await p.mouse.move(pt[2],pt[3],{steps:3});await p.mouse.up();await sl(900)};
+const cnt=()=>p.evaluate(()=>{let n=0,L=0,R=0;for(let i=0;i<wl.length;i++)if(wl[i]){n++;if((i%GW)*cs<500)L++;else R++}return{n,L,R,undo:undo.length}});
+console.log('start',JSON.stringify(await cnt()));
+await p.evaluate(()=>{setMode('3:r')});await drag(690,570,975,670);console.log('erase office',JSON.stringify(await cnt()));
+await p.keyboard.down('Control');await p.keyboard.press('z');await p.keyboard.up('Control');await sl(600);console.log('undo',JSON.stringify(await cnt()));
+await p.evaluate(()=>{setMode('3:k')});await drag(20,20,500,690);console.log('keep left half',JSON.stringify(await cnt()));
+console.log('palette',await p.evaluate(()=>[...document.querySelectorAll('#pal button')].map(b=>b.title||b.textContent.trim()).join(',')));console.log('errors',JSON.stringify(errs));await b.close()})();

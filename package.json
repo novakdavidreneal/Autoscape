@@ -1,0 +1,24 @@
+{
+  "name": "menekulesi-utvonal-tervezo",
+  "version": "1.0.0",
+  "description": "Menekülés-utvonal tervező webalkalmazás - HTML5/JavaScript",
+  "main": "dist/index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "node scripts/build.js",
+    "preview": "npx serve dist"
+  },
+  "keywords": [
+    "fire-safety",
+    "escape-route",
+    "evacuation-plan",
+    "floor-plan",
+    "svg"
+  ],
+  "author": "Dávid",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/david-codes/menekulesi-utvonal-tervezo.git"
+  }
+}

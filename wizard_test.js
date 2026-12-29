@@ -1,0 +1,12 @@
+let chromium=require('@sparticuz/chromium');chromium=chromium.default||chromium;const pp=require('puppeteer-core');
+(async()=>{const b=await pp.launch({args:[...chromium.args,'--no-sandbox','--allow-file-access-from-files'],executablePath:await chromium.executablePath(),headless:'shell'});
+const p=await b.newPage();await p.setViewport({width:1280,height:800});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file:///mnt/user-data/outputs/menekulesi-utvonal.html');const sl=ms=>new Promise(r=>setTimeout(r,ms));await sl(800);
+const c=async w=>{await p.click('#gd [data-w="'+w+'"]');await sl(900)};
+const info=()=>p.evaluate(()=>({step:wzS,open:openings.length,ex:ex.length,pts:st.length,err:document.querySelectorAll('#pre li.warn').length}));
+await p.evaluate(()=>wzSet(true));await c('demo');await sl(1500);console.log('1',JSON.stringify(await info()));
+await c('s2');await c('queue');await p.screenshot({path:'/home/claude/shots/wz.png'});await c('door');const n=(await info()).open;await c('win');console.log('window answered',n,'->',(await info()).open);
+await p.evaluate(()=>document.querySelector('#undo')?.click());await sl(900);console.log('after undo',(await info()).open);
+await c('s3');await p.evaluate(()=>{ex.length=0;st.length=0;solve()});await sl(600);await c('exits');await c('pts');await sl(1500);console.log('3',JSON.stringify(await info()));
+await c('s4');await c('s5');await c('view');console.log('export open',await p.evaluate(()=>!document.getElementById('md').hidden));
+console.log('errors',JSON.stringify(errs));await b.close()})();
